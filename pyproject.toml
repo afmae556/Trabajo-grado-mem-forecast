@@ -1,0 +1,9 @@
+[project]
+name = "mem-price-forecast"
+version = "0.1.0"
+description = "Physics-Informed Deep Learning Model for Electricity Price Forecasting in the Colombian MEM"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

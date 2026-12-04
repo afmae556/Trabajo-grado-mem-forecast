@@ -1,0 +1,47 @@
+# Entornos virtuales y compilados de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter / Notebooks
+.ipynb_checkpoints/
+
+# Datos crudos e intermedios pesados (se reconstruyen con los scripts de ingesta)
+data/raw/*
+!data/raw/xm/
+!data/raw/noaa/
+!data/raw/dane/
+!data/raw/fuels/
+data/raw/xm/*
+data/raw/noaa/*
+data/raw/dane/*
+data/raw/fuels/*
+data/interim/*
+
+# Datos procesados pesados (conservar el archivo mock para desarrollo paralelo)
+data/processed/*
+!data/processed/mock_quincenal.parquet
+
+# Mantener marcadores de directorio
+!.gitkeep
+!data/raw/xm/.gitkeep
+!data/raw/noaa/.gitkeep
+!data/raw/dane/.gitkeep
+!data/raw/fuels/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!notebooks/.gitkeep
+!reports/figures/.gitkeep
+
+# Sistema operativo / Editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
