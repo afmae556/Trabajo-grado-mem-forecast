@@ -24,6 +24,9 @@ data/raw/noaa/*
 data/raw/dane/*
 data/raw/fuels/*
 data/interim/*
+!data/interim/xm_diario.parquet
+!data/interim/xm_quincenal.parquet
+!data/interim/ext_quincenal.parquet
 
 # Datos procesados pesados (conservar el archivo mock para desarrollo paralelo)
 data/processed/*
