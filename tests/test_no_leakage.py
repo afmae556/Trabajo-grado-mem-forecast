@@ -92,3 +92,102 @@ def test_real_ext_ise_lag_matches_publication_calendar() -> None:
     # ise_raw es contemporáneo: ise_lag2m en M-Q2 debe ser el ise_raw de M-2
     assert ext.loc["2024-06-Q2", "ise_lag2m"] == pytest.approx(ext.loc["2024-04-Q1", "ise_raw"])
     assert ext.loc["2024-06-Q1", "ise_lag2m"] == pytest.approx(ext.loc["2024-03-Q1", "ise_raw"])
+
+
+# ---------------------------------------------------------------------------
+# Bloque 2 (Prioridad 2): motor walk-forward y escalado por ventana
+# ---------------------------------------------------------------------------
+from sklearn.linear_model import Ridge  # noqa: E402
+
+from src.evaluation.walk_forward import WalkForwardConfig, run_walk_forward  # noqa: E402
+
+MOCK_PATH = Path("data/processed/mock_quincenal.parquet")
+FEATS = ["oni", "reservoir_useful_pct", "inflows_pct_mean", "gas_price_real"]
+
+
+class _DirectRidge:
+    """Modelo directo por horizonte que SÍ usa variables escaladas (para detectar fugas)."""
+
+    name = "DirectRidge"
+
+    def fit(self, train: pd.DataFrame, target: str, features: list[str]) -> None:
+        self.models = {}
+        data = train[[target, *features]]
+        for h in (1, 2, 4, 6, 12):
+            y_future = data[target].shift(-h)
+            ok = data.notna().all(axis=1) & y_future.notna()
+            self.models[h] = Ridge(alpha=1.0).fit(data.loc[ok, features + [target]], y_future[ok])
+
+    def predict(self, history, target, features, horizons):
+        x = history[features + [target]].iloc[[-1]]
+        return pd.DataFrame({"point": {h: float(self.models[h].predict(x)[0]) for h in horizons}}).rename_axis("h")
+
+
+class _Recorder:
+    """Guarda lo que recibe ``fit`` para auditar escalado y enmascaramiento."""
+
+    name = "Recorder"
+
+    def __init__(self) -> None:
+        self.seen: list[tuple[pd.DataFrame, pd.DataFrame | None]] = []
+        self._last_train: pd.DataFrame | None = None
+
+    def fit(self, train, target, features):
+        self._last_train = train.copy()
+
+    def predict(self, history, target, features, horizons):
+        self.seen.append((self._last_train, history.copy()))
+        return pd.DataFrame({"point": {h: 0.0 for h in horizons}}).rename_axis("h")
+
+
+@pytest.fixture(scope="module")
+def mock_df() -> pd.DataFrame:
+    return pd.read_parquet(MOCK_PATH)
+
+
+def test_walk_forward_targets_are_strictly_after_training_end(mock_df: pd.DataFrame) -> None:
+    cfg = WalkForwardConfig(features=FEATS, initial_train=200, step=7, refit_every=3)
+    res = run_walk_forward(mock_df, [_DirectRidge()], cfg)
+    assert (res["train_end_id"] <= res["origin_id"]).all()
+    assert (res["target_id"] > res["origin_id"]).all()
+    assert set(res["h"]) == {1, 2, 4, 6, 12}
+
+
+def test_future_perturbation_does_not_change_earlier_forecasts(mock_df: pd.DataFrame) -> None:
+    cfg = WalkForwardConfig(features=FEATS, initial_train=200, step=5)
+    cutoff = "2018-01-Q1"
+    perturbed = mock_df.copy()
+    future = perturbed["period_id"] >= cutoff
+    perturbed.loc[future, ["spot_price_mean_real", *FEATS]] *= 50.0
+
+    a = run_walk_forward(mock_df, [_DirectRidge()], cfg)
+    b = run_walk_forward(perturbed, [_DirectRidge()], cfg)
+    past = a["origin_id"] < cutoff
+    np.testing.assert_allclose(a.loc[past, "y_pred"], b.loc[past, "y_pred"], rtol=1e-10)
+    assert not np.allclose(a.loc[~past, "y_pred"], b.loc[~past, "y_pred"])
+
+
+def test_scaler_is_fitted_only_on_training_window(mock_df: pd.DataFrame) -> None:
+    rec = _Recorder()
+    cfg = WalkForwardConfig(features=FEATS, initial_train=150, step=60, horizons=(1,))
+    run_walk_forward(mock_df, [rec], cfg, copy_models=False)
+    assert rec.seen
+    for train, history in rec.seen:
+        # media 0 y desviación 1 SOLO dentro de la ventana de entrenamiento
+        np.testing.assert_allclose(train[FEATS].mean().to_numpy(), 0.0, atol=1e-9)
+        np.testing.assert_allclose(train[FEATS].std(ddof=0).to_numpy(), 1.0, atol=1e-9)
+        assert len(history) == len(train)  # la historia nunca incluye filas posteriores al origen
+
+
+def test_blind_stress_masks_el_nino_only_in_training(mock_df: pd.DataFrame) -> None:
+    from src.evaluation.walk_forward import period_mask
+
+    windows = [("2015-04-01", "2016-06-30")]
+    rec = _Recorder()
+    cfg = WalkForwardConfig(features=FEATS, initial_train=150, step=40, horizons=(1,), blind_windows=windows)
+    run_walk_forward(mock_df, [rec], cfg, copy_models=False)
+    train, history = rec.seen[-1]
+    in_window = period_mask(history, windows).to_numpy()
+    assert in_window.any()
+    assert train.loc[in_window, "spot_price_mean_real"].isna().all()
+    assert history.loc[in_window, "spot_price_mean_real"].notna().all()
