@@ -1,0 +1,51 @@
+{
+  "15d": [
+    "ratio_spot_scarcity",
+    "inflows_pct_mean",
+    "ise_lag2m",
+    "spread_spot_unreg_lag1",
+    "oni_delta_3m",
+    "sin_season",
+    "cos_season",
+    "oni"
+  ],
+  "1m": [
+    "spread_spot_unreg_lag1",
+    "contract_unreg_price_real",
+    "reservoir_useful_pct",
+    "ratio_spot_scarcity",
+    "jump_days_p90",
+    "avail_capacity_mw",
+    "oni_delta_3m"
+  ],
+  "2m": [
+    "spread_spot_unreg_lag1",
+    "reservoir_deficit",
+    "demand_sin_gwh",
+    "cos_season",
+    "coal_price_real",
+    "thermal_gen_gwh",
+    "ratio_spot_scarcity",
+    "contract_reg_price_real"
+  ],
+  "3m": [
+    "reservoir_deficit",
+    "ratio_spot_scarcity",
+    "spread_spot_unreg_lag1",
+    "scarcity_price_real",
+    "contract_unreg_price_real",
+    "thermal_gen_gwh",
+    "sin_season",
+    "cos_season"
+  ],
+  "6m": [
+    "gas_price_real",
+    "spot_price_mean_real",
+    "jump_days_p90",
+    "reservoir_deficit",
+    "inflows_pct_mean",
+    "oni_delta_3m",
+    "cos_season",
+    "ise_lag2m"
+  ]
+}
