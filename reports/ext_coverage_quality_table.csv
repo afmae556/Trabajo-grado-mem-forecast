@@ -1,0 +1,13 @@
+quincenal_inicio,quincenal_fin,variable,fuente,unidad,regla_causal,mensual_inicio,mensual_fin,mensual_n,quincenal_nulos,min,mediana,max
+2005-04-Q1,2025-12-Q2,oni,NOAA CPC oni.ascii.txt,°C (anomalía),Q1: centro M-3 | Q2: centro M-2,2000-01,2026-10,322,0,-1.76,-0.14,2.59
+2005-04-Q1,2025-12-Q2,oni_delta_3m,Derivada de oni,°C,oni(t) - oni(t-6 quincenas),2000-04,2026-10,319,0,-1.64,-0.01,0.97
+2005-04-Q1,2025-12-Q2,ise_raw,DANE anex-ISE-9actividades-sep2026.xlsx Cuadro 2 (desest.),índice 2015=100,Contemporáneo: NO usar para entrenar,2005-01,2026-09,261,0,63.9443,99.3156,128.5392
+2005-04-Q1,2025-12-Q2,ise_lag2m,DANE anex-ISE-9actividades-sep2026.xlsx Cuadro 2 (desest.),índice 2015=100,Q1: M-3 | Q2: M-2,2005-01,2026-09,261,0,63.9443,98.8629,128.5392
+2005-04-Q1,2025-12-Q2,ipp_index,DANE anex-IPP-historicos-nov2026.xlsx Oferta Interna,índice dic-2014=100,Contemporáneo: sólo deflactor,1999-06,2026-11,330,0,77.56,105.77,185.81
+2005-04-Q1,2025-12-Q2,gas_price,FRED MHHNGSP x COLCCUSMA02STM,COP/MMBtu,Q1 y Q2: promedio de M-1,2003-01,2026-11,287,0,3459.0855,9024.9288,38094.5281
+2005-04-Q1,2025-12-Q2,coal_price,FRED PCOALAUUSDM x COLCCUSMA02STM,COP/t,Q1 y Q2: promedio de M-1,2003-01,2026-10,286,0,92659.2,227930.5008,2079712.4576
+2005-04-Q1,2025-12-Q2,oni_raw,NOAA CPC (extras),°C,Contemporáneo centrado: sólo gráficas,2000-01,2026-10,322,0,-1.76,-0.18,2.59
+2005-04-Q1,2025-12-Q2,ipp_lag1m,DANE IPP (extras),índice dic-2014=100,Q1: M-2 | Q2: M-1 (si se usa como feature),1999-06,2026-11,330,0,77.04,102.965,185.81
+2005-04-Q1,2025-12-Q2,gas_price_usd,FRED MHHNGSP (extras),USD/MMBtu,Q1 y Q2: M-1,2003-01,2026-11,287,0,1.49,3.48,13.42
+2005-04-Q1,2025-12-Q2,coal_price_usd,FRED PCOALAUUSDM (extras),USD/t,Q1 y Q2: M-1,2003-01,2026-10,286,0,40.64,93.46,467.78
+2005-04-Q1,2025-12-Q2,trm_cop_usd,FRED COLCCUSMA02STM (extras),COP/USD,Q1 y Q2: M-1,2003-01,2026-11,287,0,1723.82,2743.14,4920.76

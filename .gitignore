@@ -27,6 +27,7 @@ data/interim/*
 !data/interim/xm_diario.parquet
 !data/interim/xm_quincenal.parquet
 !data/interim/ext_quincenal.parquet
+!data/interim/ext_quincenal_extras.parquet
 
 # Datos procesados pesados (conservar el archivo mock para desarrollo paralelo)
 data/processed/*
