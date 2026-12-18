@@ -8,9 +8,10 @@ Proyecto de Grado — Ingeniería en Energía y Sostenibilidad (UNAB, 2026)
 
 ## Documentación de Referencia
 
-1. **[CONTEXTO_MAESTRO_PROYECTO_GRADO.md](./CONTEXTO_MAESTRO_PROYECTO_GRADO.md)** — Documento maestro autocontenido (*Single Source of Truth*) con el alcance oficial, enfoque en Mercado No Regulado, reglas anti-*leakage* y arquitectura de 4 pilares (PI-LSTM/GRU, TVTP-MRS de saltos, Chronos-2 y selección de variables por horizonte). *(Lectura obligatoria para cualquier persona o IA antes de programar).*
-2. **[PLAN_PRIMER_AVANCE_15_DIAS.md](./PLAN_PRIMER_AVANCE_15_DIAS.md)** — División paralela de tareas, Contrato de Datos exacto y checklist de entregables para el Avance 1.
-3. **[reports/avance1_parte_a_xm_fisica_y_saltos.md](./reports/avance1_parte_a_xm_fisica_y_saltos.md)** — Resultados ya completados de la Parte A (auditoría XM Sinergox 2000–2025, Mercado No Regulado, caracterización de saltos y figuras a 300 DPI).
+1. **[reports/AVANCE_1_INFORME_INTEGRADO.md](./reports/AVANCE_1_INFORME_INTEGRADO.md)** — **Informe Técnico Integrado del Primer Avance** (auditoría XM + externas, dataset maestro deflactado por IPP, física del MEM y saltos, selección de variables por horizonte y primeros benchmarks *walk-forward*).
+2. **[CONTEXTO_MAESTRO_PROYECTO_GRADO.md](./CONTEXTO_MAESTRO_PROYECTO_GRADO.md)** — Documento maestro autocontenido (*Single Source of Truth*) con el alcance oficial, enfoque en Mercado No Regulado, reglas anti-*leakage* y arquitectura de 4 pilares (PI-LSTM/GRU, TVTP-MRS de saltos, Chronos-2 y selección de variables por horizonte). *(Lectura obligatoria para cualquier persona o IA antes de programar).*
+3. **[PLAN_PRIMER_AVANCE_15_DIAS.md](./PLAN_PRIMER_AVANCE_15_DIAS.md)** — División paralela de tareas, Contrato de Datos exacto y checklist de entregables para el Avance 1.
+4. **[reports/avance1_parte_a_xm_fisica_y_saltos.md](./reports/avance1_parte_a_xm_fisica_y_saltos.md)** y **[reports/avance1_parte_b_seleccion_y_benchmarks.md](./reports/avance1_parte_b_seleccion_y_benchmarks.md)** — Informes individuales detallados de Persona A y Persona B.
 4. **[reports/avance1_parte_b_seleccion_y_benchmarks.md](./reports/avance1_parte_b_seleccion_y_benchmarks.md)** — Resultados de la Parte B con datos reales: fuentes externas causales, dataset maestro deflactado, selección de variables por horizonte, walk-forward de benchmarks (normal y estrés ciego El Niño) y primer prototipo PI-GRU.
 5. **[reports/persona_b_guia_modulos.md](./reports/persona_b_guia_modulos.md)** — Guía de una página de los módulos de la Parte B y cómo ejecutarlos.
 

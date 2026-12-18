@@ -1,0 +1,6 @@
+episode,n_quincenas,spot_mean_nom,spot_max_nom,spot_mean_real_dic2025,spot_max_real_dic2025,contract_unreg_mean_nom,contract_unreg_mean_real_dic2025,reservoir_mean_pct,reservoir_min_pct,thermal_gen_mean_gwh,jump_days_p90_real_mean
+El Niño 2009-10,22,169.27,244.62,342.78,490.4,99.38,201.2,59.65,41.08,932.78,10.05
+El Niño 2015-16,30,443.43,1452.57,740.96,2458.67,132.8,223.37,53.76,39.89,971.7,8.47
+El Niño 2023-24,26,598.55,1047.24,613.43,1066.63,289.44,296.65,61.33,30.34,996.14,8.88
+Sequía tardía 2024 (sep-nov),6,1147.95,1692.27,1148.69,1696.58,310.72,310.99,55.75,50.05,1162.38,13.83
+Normal / Otros periodos,374,167.84,812.25,254.95,842.2,157.72,234.93,68.39,32.45,522.64,2.27
