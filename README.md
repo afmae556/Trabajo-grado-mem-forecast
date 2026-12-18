@@ -11,6 +11,8 @@ Proyecto de Grado — Ingeniería en Energía y Sostenibilidad (UNAB, 2026)
 1. **[CONTEXTO_MAESTRO_PROYECTO_GRADO.md](./CONTEXTO_MAESTRO_PROYECTO_GRADO.md)** — Documento maestro autocontenido (*Single Source of Truth*) con el alcance oficial, enfoque en Mercado No Regulado, reglas anti-*leakage* y arquitectura de 4 pilares (PI-LSTM/GRU, TVTP-MRS de saltos, Chronos-2 y selección de variables por horizonte). *(Lectura obligatoria para cualquier persona o IA antes de programar).*
 2. **[PLAN_PRIMER_AVANCE_15_DIAS.md](./PLAN_PRIMER_AVANCE_15_DIAS.md)** — División paralela de tareas, Contrato de Datos exacto y checklist de entregables para el Avance 1.
 3. **[reports/avance1_parte_a_xm_fisica_y_saltos.md](./reports/avance1_parte_a_xm_fisica_y_saltos.md)** — Resultados ya completados de la Parte A (auditoría XM Sinergox 2000–2025, Mercado No Regulado, caracterización de saltos y figuras a 300 DPI).
+4. **[reports/avance1_parte_b_seleccion_y_benchmarks.md](./reports/avance1_parte_b_seleccion_y_benchmarks.md)** — Resultados de la Parte B con datos reales: fuentes externas causales, dataset maestro deflactado, selección de variables por horizonte, walk-forward de benchmarks (normal y estrés ciego El Niño) y primer prototipo PI-GRU.
+5. **[reports/persona_b_guia_modulos.md](./reports/persona_b_guia_modulos.md)** — Guía de una página de los módulos de la Parte B y cómo ejecutarlos.
 
 ---
 
@@ -51,7 +53,14 @@ Debe reportar **`7 passed`** (validando el Contrato de Datos, el archivo `data/p
 
 ---
 
-## Siguientes pasos de Persona B
-1. Implementar `src/ingestion/ext_downloader.py` (NOAA ONI, DANE ISE con rezago de 2 meses + IPP deflactor, precios de gas y carbón) y generar `data/interim/ext_quincenal.parquet` cumpliendo `EXT_QUINCENAL_COLS` en `src/utils/data_contract.py`.
-2. Construir el motor *walk-forward* (`src/evaluation/`), la selección de variables por horizonte (`src/features/`) y los modelos *baseline* (`Estacional Ingenuo`, `SARIMA`, `SARIMAX`) sobre `data/processed/mock_quincenal.parquet`.
-3. Hacer `git push -u origin feat/persona-b-ext-modelos` para el acople conjunto del Día 11 (`merge_master_dataset.py`).
+## Estado de Persona B (rama `feat/persona-b-ext-modelos`)
+
+Completado sobre la rama de Persona A, sin modificar sus archivos:
+
+1. `src/ingestion/ext_downloader.py` → `data/interim/ext_quincenal.parquet` (ONI, ISE, IPP, Henry Hub, carbón y TRM, con rezagos de publicación causales).
+2. `src/ingestion/merge_master_dataset.py` (Día 11) → `data/processed/master_quincenal.parquet` (458 quincenas, 2006-12 a 2025-12, deflactado por IPP) y `master_mensual.parquet` (conciliado con XM diario, max|Δ| ≈ 2·10⁻¹³).
+3. `src/evaluation/` → walk-forward expansivo con prueba de estrés ciega, métricas (RMSE, MAE, MAPE, Pinball, cobertura, Winkler, Diebold–Mariano), runner de benchmarks y figuras.
+4. `src/features/horizon_selection.py` → ADF/KPSS, ACF/PACF, CCF, información mutua, VIF, heatmaps y prueba del contrato No Regulado.
+5. `src/models/` → Estacional Ingenuo, Persistencia, SARIMA, SARIMAX causal, Ridge directo, prototipo PI-GRU (pérdida física con `autograd`) y adaptador Chronos-2.
+
+`pytest`: **50 passed** con `torch` instalado; sin `torch`, las pruebas de la red se omiten (1 skipped).

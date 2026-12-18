@@ -3,11 +3,11 @@
     "spot_price_mean_real",
     "thermal_gen_gwh",
     "ise_lag2m",
-    "inflows_to_demand",
     "coal_price_real",
     "oni",
+    "inflows_pct_mean",
     "gas_price_real",
-    "scarcity_price_real"
+    "reservoir_deficit"
   ],
   "1m": [
     "ise_lag2m",
@@ -15,8 +15,8 @@
     "oni",
     "coal_price_real",
     "thermal_gen_gwh",
-    "inflows_to_demand",
     "gas_price_real",
+    "inflows_pct_mean",
     "scarcity_price_real"
   ],
   "2m": [
@@ -26,8 +26,8 @@
     "spot_price_mean_real",
     "oni",
     "gas_price_real",
-    "inflows_to_demand",
-    "demand_sin_gwh"
+    "demand_sin_gwh",
+    "inflows_to_demand"
   ],
   "3m": [
     "ise_lag2m",
@@ -35,8 +35,8 @@
     "thermal_gen_gwh",
     "spot_price_mean_real",
     "oni",
-    "inflows_to_demand",
     "gas_price_real",
+    "reservoir_deficit",
     "demand_sin_gwh"
   ],
   "6m": [
@@ -46,7 +46,7 @@
     "thermal_gen_gwh",
     "oni",
     "spot_price_mean_real",
-    "reservoir_deficit",
-    "scarcity_price_real"
+    "scarcity_price_real",
+    "oni_delta_3m"
   ]
 }

@@ -32,6 +32,8 @@ data/interim/*
 # Datos procesados pesados (conservar el archivo mock para desarrollo paralelo)
 data/processed/*
 !data/processed/mock_quincenal.parquet
+!data/processed/master_quincenal.parquet
+!data/processed/master_mensual.parquet
 
 # Mantener marcadores de directorio
 !.gitkeep

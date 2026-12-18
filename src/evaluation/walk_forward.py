@@ -69,7 +69,7 @@ class WalkForwardConfig:
     target: str = "spot_price_mean_real"
     features: list[str] = field(default_factory=list)
     horizons: tuple[int, ...] = ANCHOR_HORIZONS
-    initial_train: int = 192  # 8 años de quincenas: con inicio 2006-12 el 1er origen es 2014-12 (cubre El Niño 2015-16)
+    initial_train: int = 192  # 8 años de quincenas: con inicio 2006-12-Q1 el 1er origen es 2014-11-Q2 (cubre El Niño 2015-16)
     step: int = 1  # avance entre orígenes (quincenas)
     refit_every: int = 1  # re-entrenar cada k orígenes
     scale_features: bool = True

@@ -21,7 +21,7 @@ walk-forward (escalado ajustado por ventana).
 Uso::
 
     python -m src.features.horizon_selection --data data/processed/mock_quincenal.parquet \
-        --train-end 2014-12-Q1 --out reports/horizon_selection_mock
+        --train-end 2014-11-Q2 --out reports/horizon_selection_mock
 """
 
 from __future__ import annotations
@@ -54,7 +54,7 @@ from src.evaluation.walk_forward import (  # noqa: E402
 from src.models.direct_linear import DirectLinearModel  # noqa: E402
 
 TARGET_DEFAULT = "spot_price_mean_real"
-DEFAULT_TRAIN_END = "2014-12-Q1"  # antes del primer origen walk-forward (2014-12-Q2)
+DEFAULT_TRAIN_END = "2014-11-Q2"  # = primer origen walk-forward con master desde 2006-12 e initial_train=192
 
 # Bloques físicos (también sirven para la ablación por bloques de la Fase 2)
 FEATURE_BLOCKS: dict[str, list[str]] = {
