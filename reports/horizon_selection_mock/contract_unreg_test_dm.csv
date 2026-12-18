@@ -1,0 +1,6 @@
+h,horizonte,model_1,model_2,n,dm_stat,p_value,mejor
+1,15d,Base+NoRegulado,Base,288,-0.5728398843958611,0.5672016183290802,Base+NoRegulado
+2,1m,Base+NoRegulado,Base,287,-0.888345079834348,0.3751016628726079,Base+NoRegulado
+4,2m,Base+NoRegulado,Base,285,0.7023919717938227,0.4830100347293508,Base
+6,3m,Base+NoRegulado,Base,283,1.687435077019799,0.09262541730756908,Base
+12,6m,Base+NoRegulado,Base,277,0.11937991904585285,0.905061216573241,Base
